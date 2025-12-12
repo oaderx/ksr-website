@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KSR Bracelets — Handcrafted Elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f6f4; --card:#ffffff; --accent:#8b5cf6; --muted:#6b7280; --shadow: 0 8px 24px rgba(16,24,40,0.06);
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111;line-height:1.45}
+    header{background:linear-gradient(90deg, rgba(139,92,246,0.07), rgba(139,92,246,0.02));backdrop-filter: blur(2px);}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* NAV */
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#f472b6);display:grid;place-items:center;color:white;font-weight:700;font-family:'Playfair Display';box-shadow:var(--shadow)}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:500}
+    .cta{padding:10px 16px;background:var(--accent);color:white;border-radius:10px;text-decoration:none;font-weight:600}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:56px 0}
+    .hero h1{font-family:'Playfair Display';font-size:40px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .shop{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(16,24,40,0.06);color:var(--muted)}
+
+    /* GALLERY */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card img{width:100%;border-radius:8px;object-fit:cover;height:180px}
+    .card h3{margin:10px 0 6px;font-size:16px}
+    .price{color:var(--accent);font-weight:700}
+
+    /* ABOUT + CONTACT */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:42px 0}
+    .about{background:linear-gradient(180deg,#fff,#fbfbfd);padding:22px;border-radius:12px;box-shadow:var(--shadow)}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:8px;border:1px solid #e6e7eb;font-size:14px}
+    label{font-size:13px;color:var(--muted)}
+
+    footer{padding:20px 0;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr;margin:28px 0}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+    @media (max-width:540px){.grid{grid-template-columns:1fr}.nav a{display:none}.hero h1{font-size:28px}.brand span{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">KSR</div>
+        <div>
+          <div style="font-weight:700">KSR Bracelets</div>
+          <div style="font-size:12px;color:var(--muted)">Handcrafted • Ethical • Timeless</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#shop">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Handcrafted bracelets made for every story.</h1>
+        <p>At KSR we design minimal, durable bracelets using natural beads, sterling accents and sustainable materials. Find pieces that fit into your daily life — or the perfect gift.</p>
+        <div class="shop">
+          <a class="btn btn-primary" href="#collections">Browse Collections</a>
+          <a class="btn btn-ghost" href="#about">Learn More</a>
+        </div>
+
+        <div style="margin-top:22px;font-size:13px;color:var(--muted)">
+          Free worldwide shipping on orders over ₹2,500 • 30-day returns
+        </div>
+
+        <div class="grid" id="collections">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=60" alt="beaded bracelet">
+            <h3>Moonstone Minimal</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div class="price">₹1,499</div><button class="btn" onclick="addToCart('Moonstone Minimal',1499)">Add</button></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1520975912324-15520f52fbf8?auto=format&fit=crop&w=800&q=60" alt="leather bracelet">
+            <h3>Classic Leather</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div class="price">₹1,999</div><button class="btn" onclick="addToCart('Classic Leather',1999)">Add</button></div>
+          </article>
+
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=60" alt="stacked bracelets">
+            <h3>Stack Set — Earth</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div class="price">₹2,499</div><button class="btn" onclick="addToCart('Stack Set - Earth',2499)">Add</button></div>
+          </article>
+        </div>
+      </div>
+
+      <aside style="background:linear-gradient(180deg,#fff,#faf8ff);padding:20px;border-radius:12px;box-shadow:var(--shadow);text-align:center">
+        <img src="https://images.unsplash.com/photo-1531811702-3e7a5d0f5a04?auto=format&fit=crop&w=800&q=60" alt="hero product" style="width:100%;border-radius:10px;object-fit:cover;max-height:380px">
+        <div style="margin-top:12px;font-weight:600">KSR Signature</div>
+        <div style="color:var(--muted);font-size:14px">Limited edition — hand-finished details</div>
+        <div style="margin-top:12px"><a class="btn btn-primary" href="#shop">Shop Signature</a></div>
+      </aside>
+    </section>
+
+    <section class="split" id="about">
+      <div class="about">
+        <h2 style="margin-top:0;font-family:'Playfair Display'">Our Story</h2>
+        <p style="color:var(--muted)">KSR started with a small bench, a handful of beads and the idea that simple design lasts. We craft each piece by hand, source materials responsibly, and partner with local artisans. Our pieces are designed to be worn every day — built to age gracefully with you.</p>
+        <ul style="color:var(--muted);margin-top:12px">
+          <li>Eco-friendly packaging</li>
+          <li>Hand-selected stones & certified metals</li>
+          <li>Custom sizing available</li>
+        </ul>
+      </div>
+
+      <div style="background:linear-gradient(180deg,#fff,#fffef8);padding:22px;border-radius:12px;box-shadow:var(--shadow)">
+        <h3 style="margin-top:0">Contact & Custom Orders</h3>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <label for="name">Name</label>
+          <input id="name" name="name" required />
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" required />
+          <label for="message">Message (tell us about the design)</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">Or email us at <strong>hello@ksrbracelets.com</strong></div>
+      </div>
+    </section>
+
+    <section id="shop" style="margin-bottom:36px">
+      <h2 style="font-family:'Playfair Display'">Why KSR?</h2>
+      <p style="color:var(--muted);max-width:760px">We believe accessories should be personal. Every design goes through a simple three-step quality check: material, finish, and comfort. Shipping is tracked and we offer gift-wrapping on request.</p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        © <strong>KSR Bracelets</strong> — Made with care
+      </div>
+      <div style="color:var(--muted)">Follow us: Instagram • Pinterest • Twitter</div>
+    </div>
+  </footer>
+
+  <script>
+    function addToCart(name,price){
+      alert(name + ' added to cart — ₹' + price + ' (demo)');
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message){alert('Please fill all fields');return}
+      // demo behaviour — replace with real integration
+      alert('Thanks ' + name + '! Your message has been sent.');
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>
